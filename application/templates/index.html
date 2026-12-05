@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicTrack</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>CivicTrack</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#report">Report Issue</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <h1>Make Your City Better</h1>
+            <p>Report public issues and help make your community cleaner and safer.</p>
+            <a href="#complaint-form">Report an Issue</a>
+        </section>
+
+        <section id="about">
+            <h2>About CivicTrack</h2>
+            <p>CivicTrack helps citizens report public problems and track their resolution.</p>
+        </section>
+
+        <section id="report">
+            <h2>What Can You Report?</h2>
+
+            <div class="issue-container">
+                <div class="issue-card">
+                    <h3>🗑️ Garbage Problems</h3>
+                    <p>Report overflowing bins and uncollected waste.</p>
+                </div>
+
+                <div class="issue-card">
+                    <h3>🛣️ Damaged Roads</h3>
+                    <p>Report potholes and damaged roads.</p>
+                </div>
+
+                <div class="issue-card">
+                    <h3>💧 Water Leakage</h3>
+                    <p>Report water leakage and pipeline issues.</p>
+                </div>
+
+                <div class="issue-card">
+                    <h3>💡 Streetlight Problems</h3>
+                    <p>Report streetlights that are not working.</p>
+                </div>
+
+                <div class="issue-card">
+                    <h3>🚰 Drainage Issues</h3>
+                    <p>Report blocked drains and drainage problems.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Have questions or suggestions? We would love to hear from you.</p>
+            <p>Email: support@civictrack.com</p>
+            <p>Working together for a cleaner and safer community.</p>
+        </section>
+
+        <section id="complaint-form">
+            <h2>Report a Public Issue</h2>
+            <p>Help us improve your community by reporting a problem.</p>
+
+            <form action="/submit-complaint" method="POST" enctype="multipart/form-data">
+
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your name" required>
+
+                <label for="category">Issue Category</label>
+                <select id="category" name="category" required>
+                    <option value="">Select an issue</option>
+                    <option>Garbage Problems</option>
+                    <option>Damaged Roads</option>
+                    <option>Water Leakage</option>
+                    <option>Streetlight Problems</option>
+                    <option>Drainage Issues</option>
+                </select>
+
+                <label for="location">Issue Location</label>
+                <input type="text" id="location" name="location"
+                       placeholder="Enter the location" required>
+
+                <label for="description">Describe the Problem</label>
+                <textarea id="description" name="description"
+                          placeholder="Explain the issue..." required></textarea>
+
+                <label for="image">Upload an Image</label>
+                <input type="file" id="image" name="image" accept="image/*">
+
+                <button type="submit">Submit Complaint</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CivicTrack. All rights reserved.</p>
+        <p>Building Better Communities Together.</p>
+    </footer>
+
+</body>
+</html>
