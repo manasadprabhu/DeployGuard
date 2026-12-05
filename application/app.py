@@ -6,7 +6,9 @@ app = Flask(__name__)
 
 # Initialize database
 init_db()
-
+@app.route("/health")
+def health():
+    return {"status": "healthy"}, 200
 
 @app.route("/")
 def home():

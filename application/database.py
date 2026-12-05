@@ -3,12 +3,14 @@ import sqlite3
 import os
 
 # Database file location
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "civictrack.db")
+DB_PATH = os.environ.get(
+    "DB_PATH",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "civictrack.db")
+)
 
 
-# Create database and complaints table
 def init_db():
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
 
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -28,9 +30,7 @@ def init_db():
     conn.close()
 
 
-# Save complaint details
 def save_complaint(name, category, location, description):
-
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
