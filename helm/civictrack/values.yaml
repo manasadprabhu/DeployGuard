@@ -1,0 +1,29 @@
+replicaCount: 1
+
+image:
+  repository: civictrack-app
+  tag: latest
+  pullPolicy: IfNotPresent
+
+demo:
+  enabled: true
+
+containerPort: 5000
+
+probes:
+  liveness:
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 2
+    terminationGracePeriodSeconds: 2
+  readiness:
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+service:
+  name: civictrack-service
+  type: NodePort
+  port: 5000
+  targetPort: 5000
+  nodePort: 30080

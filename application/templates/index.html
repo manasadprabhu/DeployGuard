@@ -29,6 +29,17 @@
             <a href="#complaint-form">Report an Issue</a>
         </section>
 
+        {% if demo_enabled %}
+        <section id="deployguard-demo" class="deployguard-demo" data-state="healthy">
+            <h2>DeployGuard Recovery Demo</h2>
+            <p>Use this control to trigger a real application outage. Kubernetes will detect
+                failing health checks and restart the application container.</p>
+            <p id="recovery-status" role="status" aria-live="polite">Checking CivicTrack health...</p>
+            <p id="recovery-details">The service status is checked continuously.</p>
+            <button id="simulate-failure" type="button">Simulate Application Failure</button>
+        </section>
+        {% endif %}
+
         <section id="about">
             <h2>About CivicTrack</h2>
             <p>CivicTrack helps citizens report public problems and track their resolution.</p>
@@ -115,5 +126,8 @@
         <p>Building Better Communities Together.</p>
     </footer>
 
+    {% if demo_enabled %}
+    <script src="{{ url_for('static', filename='deployguard-demo.js', v='2') }}" defer></script>
+    {% endif %}
 </body>
 </html>

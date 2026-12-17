@@ -19,15 +19,32 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
+          env:
+            - name: DEPLOYGUARD_DEMO_ENABLED
+              value: "true"
+            - name: DB_PATH
+              value: /data/civictrack.db
+          volumeMounts:
+            - name: civictrack-data
+              mountPath: /data
           livenessProbe:
             httpGet:
               path: /health
               port: 5000
             initialDelaySeconds: 10
-            periodSeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+            terminationGracePeriodSeconds: 2
           readinessProbe:
             httpGet:
               path: /health
               port: 5000
             initialDelaySeconds: 5
             periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+      volumes:
+        - name: civictrack-data
+          persistentVolumeClaim:
+            claimName: civictrack-pvc

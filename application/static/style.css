@@ -54,6 +54,48 @@ nav a {
     border-radius: 5px;
 }
 
+.deployguard-demo {
+    max-width: 760px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.deployguard-demo[data-state="unavailable"] {
+    background-color: #fff0f0;
+}
+
+.deployguard-demo[data-state="healthy"] #recovery-status {
+    color: #176b57;
+}
+
+.deployguard-demo[data-state="unavailable"] #recovery-status {
+    color: #a12622;
+}
+
+#recovery-status {
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+#simulate-failure {
+    margin-top: 16px;
+    padding: 12px 20px;
+    background-color: #a12622;
+    color: white;
+    border: 0;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#simulate-failure:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
 section {
     padding: 50px 40px;
     text-align: center;
