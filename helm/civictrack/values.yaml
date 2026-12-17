@@ -1,3 +1,4 @@
+
 replicaCount: 1
 
 image:
@@ -10,6 +11,13 @@ demo:
 
 containerPort: 5000
 
+database:
+  path: /data/civictrack.db
+
+persistence:
+  existingClaim: civictrack-pvc
+  mountPath: /data
+
 probes:
   liveness:
     initialDelaySeconds: 10
@@ -20,6 +28,8 @@ probes:
   readiness:
     initialDelaySeconds: 5
     periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 2
 
 service:
   name: civictrack-service

@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -21,6 +22,11 @@ spec:
           env:
             - name: DEPLOYGUARD_DEMO_ENABLED
               value: {{ .Values.demo.enabled | quote }}
+            - name: DB_PATH
+              value: {{ .Values.database.path | quote }}
+          volumeMounts:
+            - name: civictrack-data
+              mountPath: {{ .Values.persistence.mountPath }}
           livenessProbe:
             httpGet:
               path: /health
@@ -36,3 +42,9 @@ spec:
               port: {{ .Values.containerPort }}
             initialDelaySeconds: {{ .Values.probes.readiness.initialDelaySeconds }}
             periodSeconds: {{ .Values.probes.readiness.periodSeconds }}
+            timeoutSeconds: {{ .Values.probes.readiness.timeoutSeconds }}
+            failureThreshold: {{ .Values.probes.readiness.failureThreshold }}
+      volumes:
+        - name: civictrack-data
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistence.existingClaim }}
