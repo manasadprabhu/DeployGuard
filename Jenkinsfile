@@ -36,7 +36,7 @@ pipeline {
         stage('Deploy Application - Helm') {
             steps {
                 withCredentials([file(credentialsId: 'deployguard-kubeconfig', variable: 'KUBECONFIG')]) {
-                    bat '"%HELM_EXECUTABLE%" upgrade --install civictrack helm/civictrack --namespace default --set image.tag=%BUILD_NUMBER% --wait --timeout 180s'
+                    bat '"%HELM_EXECUTABLE%" upgrade --install civictrack helm/civictrack --namespace default --set image.tag=%BUILD_NUMBER% --force-conflicts --wait --timeout 180s'
                 }
             }
         }
